@@ -8,6 +8,7 @@ import type { Album } from "@/types/index";
 afterEach(() => {
   act(() => resetCoverSource());
   vi.restoreAllMocks();
+  document.body.replaceChildren();
 });
 
 function fakeContext() {
@@ -40,6 +41,8 @@ function wall(ids: number[], size = 100, gap = 10, radius = "10px") {
     tile.appendChild(inner);
     grid.appendChild(tile);
   });
+  // Computed styles, which give the corner radius, exist only for elements in the page.
+  document.body.appendChild(grid);
   return grid;
 }
 
